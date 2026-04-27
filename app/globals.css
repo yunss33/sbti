@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 泰山东方山岳主题 - 苍青、石墨、鎏金、朱砂 */
+  --background: oklch(0.15 0.02 220);
+  --foreground: oklch(0.92 0.01 80);
+  --card: oklch(0.18 0.02 220);
+  --card-foreground: oklch(0.92 0.01 80);
+  --popover: oklch(0.16 0.02 220);
+  --popover-foreground: oklch(0.92 0.01 80);
+  --primary: oklch(0.75 0.12 85);
+  --primary-foreground: oklch(0.15 0.02 220);
+  --secondary: oklch(0.25 0.03 220);
+  --secondary-foreground: oklch(0.85 0.01 80);
+  --muted: oklch(0.22 0.02 220);
+  --muted-foreground: oklch(0.65 0.02 220);
+  --accent: oklch(0.55 0.18 25);
+  --accent-foreground: oklch(0.95 0.01 80);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.95 0.01 80);
+  --border: oklch(0.28 0.03 220);
+  --input: oklch(0.22 0.02 220);
+  --ring: oklch(0.75 0.12 85);
+  --chart-1: oklch(0.75 0.12 85);
+  --chart-2: oklch(0.45 0.08 220);
+  --chart-3: oklch(0.55 0.18 25);
+  --chart-4: oklch(0.65 0.10 180);
+  --chart-5: oklch(0.50 0.05 220);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.12 0.02 220);
+  --sidebar-foreground: oklch(0.92 0.01 80);
+  --sidebar-primary: oklch(0.75 0.12 85);
+  --sidebar-primary-foreground: oklch(0.15 0.02 220);
+  --sidebar-accent: oklch(0.22 0.02 220);
+  --sidebar-accent-foreground: oklch(0.85 0.01 80);
+  --sidebar-border: oklch(0.28 0.03 220);
+  --sidebar-ring: oklch(0.75 0.12 85);
+  
+  /* 自定义泰山主题色 */
+  --taishan-stone: oklch(0.45 0.06 220);
+  --taishan-gold: oklch(0.75 0.14 85);
+  --taishan-vermilion: oklch(0.55 0.20 25);
+  --taishan-mist: oklch(0.35 0.04 220);
+  --taishan-ink: oklch(0.12 0.02 220);
+}
+
+.dark {
+  --background: oklch(0.12 0.02 220);
+  --foreground: oklch(0.92 0.01 80);
+  --card: oklch(0.15 0.02 220);
+  --card-foreground: oklch(0.92 0.01 80);
+  --popover: oklch(0.14 0.02 220);
+  --popover-foreground: oklch(0.92 0.01 80);
+  --primary: oklch(0.78 0.14 85);
+  --primary-foreground: oklch(0.12 0.02 220);
+  --secondary: oklch(0.22 0.03 220);
+  --secondary-foreground: oklch(0.88 0.01 80);
+  --muted: oklch(0.20 0.02 220);
+  --muted-foreground: oklch(0.60 0.02 220);
+  --accent: oklch(0.58 0.20 25);
+  --accent-foreground: oklch(0.95 0.01 80);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.95 0.01 80);
+  --border: oklch(0.25 0.03 220);
+  --input: oklch(0.20 0.02 220);
+  --ring: oklch(0.78 0.14 85);
+  --chart-1: oklch(0.78 0.14 85);
+  --chart-2: oklch(0.45 0.08 220);
+  --chart-3: oklch(0.58 0.20 25);
+  --chart-4: oklch(0.65 0.10 180);
+  --chart-5: oklch(0.50 0.05 220);
+  --sidebar: oklch(0.10 0.02 220);
+  --sidebar-foreground: oklch(0.92 0.01 80);
+  --sidebar-primary: oklch(0.78 0.14 85);
+  --sidebar-primary-foreground: oklch(0.12 0.02 220);
+  --sidebar-accent: oklch(0.20 0.02 220);
+  --sidebar-accent-foreground: oklch(0.88 0.01 80);
+  --sidebar-border: oklch(0.25 0.03 220);
+  --sidebar-ring: oklch(0.78 0.14 85);
+}
+
+@theme inline {
+  --font-sans: 'Noto Serif SC', 'Geist', 'Geist Fallback', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-serif: 'Noto Serif SC', 'Ma Shan Zheng', serif;
+  
+  /* 泰山自定义颜色 */
+  --color-taishan-stone: var(--taishan-stone);
+  --color-taishan-gold: var(--taishan-gold);
+  --color-taishan-vermilion: var(--taishan-vermilion);
+  --color-taishan-mist: var(--taishan-mist);
+  --color-taishan-ink: var(--taishan-ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* 泰山主题自定义工具类 */
+@layer utilities {
+  .bg-taishan-stone {
+    background-color: var(--taishan-stone);
+  }
+  .bg-taishan-gold {
+    background-color: var(--taishan-gold);
+  }
+  .bg-taishan-vermilion {
+    background-color: var(--taishan-vermilion);
+  }
+  .bg-taishan-mist {
+    background-color: var(--taishan-mist);
+  }
+  .bg-taishan-ink {
+    background-color: var(--taishan-ink);
+  }
+  .text-taishan-stone {
+    color: var(--taishan-stone);
+  }
+  .text-taishan-gold {
+    color: var(--taishan-gold);
+  }
+  .text-taishan-vermilion {
+    color: var(--taishan-vermilion);
+  }
+  .text-taishan-mist {
+    color: var(--taishan-mist);
+  }
+  .text-taishan-ink {
+    color: var(--taishan-ink);
+  }
+  .border-taishan-gold {
+    border-color: var(--taishan-gold);
+  }
+  .border-taishan-vermilion {
+    border-color: var(--taishan-vermilion);
+  }
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* 透明度变体 */
+  .bg-taishan-gold\/10 {
+    background-color: oklch(0.75 0.12 85 / 0.1);
+  }
+  .bg-taishan-gold\/20 {
+    background-color: oklch(0.75 0.12 85 / 0.2);
+  }
+  .bg-taishan-gold\/30 {
+    background-color: oklch(0.75 0.12 85 / 0.3);
+  }
+  .bg-taishan-gold\/50 {
+    background-color: oklch(0.75 0.12 85 / 0.5);
+  }
+  .bg-taishan-vermilion\/10 {
+    background-color: oklch(0.55 0.20 25 / 0.1);
+  }
+  .bg-taishan-vermilion\/20 {
+    background-color: oklch(0.55 0.20 25 / 0.2);
+  }
+  .bg-taishan-stone\/10 {
+    background-color: oklch(0.45 0.06 220 / 0.1);
+  }
+  .bg-taishan-stone\/20 {
+    background-color: oklch(0.45 0.06 220 / 0.2);
+  }
+  .bg-taishan-stone\/30 {
+    background-color: oklch(0.45 0.06 220 / 0.3);
+  }
+  .border-taishan-gold\/30 {
+    border-color: oklch(0.75 0.12 85 / 0.3);
+  }
+  .border-taishan-gold\/40 {
+    border-color: oklch(0.75 0.12 85 / 0.4);
+  }
+  .border-taishan-gold\/50 {
+    border-color: oklch(0.75 0.12 85 / 0.5);
+  }
+  .border-taishan-vermilion\/20 {
+    border-color: oklch(0.55 0.20 25 / 0.2);
+  }
+}
